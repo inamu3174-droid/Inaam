@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELA — Creative Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --black: #0c0c0b;
+            --white: #f5f4ef;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* === STRONG HIDE UNICORN BRANDING === */
+        [data-us-project] ~ div,
+        .unicorn-studio-brand,
+        .us-watermark,
+        .made-with-unicorn,
+        [class*="unicorn"],
+        [class*="Unicorn"],
+        a[href*="unicorn.studio"],
+        button[aria-label*="unicorn"],
+        div[style*="unicorn"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+            width: 0 !important;
+            overflow: hidden !important;
+            position: absolute !important;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 5%;
+            color: white;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            margin-bottom: 12%;
+        }
+
+        .floating-btn {
+            position: fixed; bottom: 40px; right: 40px; z-index: 1000;
+            background: #000; color: white; padding: 16px 32px;
+            border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 1.5px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cursor -->
+    <div class="cursor-dot" id="dot"></div>
+    <div class="cursor-ring" id="ring"></div>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <!-- Unicorn Studio Background -->
+        <div style="position:absolute; inset:0; z-index:1;">
+            <div style="width:100%; height:100%;" data-us-project="dfYUKbcHD7WRQmnJnHWs"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 style="font-family:'Fraunces',serif; font-size: clamp(4.8rem, 11vw, 10rem); line-height: 0.92; font-weight: 900;">
+                Designing<br>Timeless<br>Identities.
+            </h1>
+            <p style="font-size:1.2rem; max-width:520px; margin:24px 0 50px; opacity:0.95;">
+                Making brands that last — through identity, packaging, and experiences that speak.
+            </p>
+            <a href="#work" style="padding:18px 42px; background:#000; color:white; text-decoration:none; display:inline-block;">Explore Our Work</a>
+        </div>
+    </section>
+
+    <!-- Floating Button -->
+    <div class="floating-btn" onclick="showPopup()">
+        AVAILABLE FOR PROJECTS →
+    </div>
+
+    <!-- Contact Info -->
+    <section style="padding:100px 5%; background:#0c0c0b; color:white; text-align:center;">
+        <h2 style="font-family:'Fraunces',serif; font-size:3rem; margin-bottom:40px;">Let's Create Something Great</h2>
+        <p style="font-size:1.3rem;">
+            Phone: <a href="tel:9469762590" style="color:white;">+91 94697 62590</a><br><br>
+            Email: <a href="mailto:voidbyinam@gmail.com" style="color:white;">voidbyinam@gmail.com</a>
+        </p>
+    </section>
+
+    <!-- Popup -->
+    <div id="contactPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; align-items:center; justify-content:center;">
+        <div style="background:white; color:black; padding:50px; border-radius:16px; text-align:center; max-width:420px;">
+            <h2>Ready to Start?</h2>
+            <p style="margin:25px 0; font-size:1.2rem;">
+                <strong>Phone:</strong> <a href="tel:9469762590">+91 94697 62590</a><br><br>
+                <strong>Email:</strong> <a href="mailto:voidbyinam@gmail.com">voidbyinam@gmail.com</a>
+            </p>
+            <button onclick="hidePopup()" style="padding:14px 40px; background:#000; color:white; border:none; border-radius:50px;">Close</button>
+        </div>
+    </div>
+
+    <footer style="text-align:center; padding:60px; background:#0c0c0b; color:#666;">
+        <p>A Project of <strong>Void By Inam</strong> © 2026</p>
+    </footer>
+
+    <!-- Unicorn Studio Script -->
+    <script type="text/javascript">
+        !function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.12/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();
+    </script>
+
+    <script>
+        // Cursor
+        const dot = document.getElementById('dot');
+        const ring = document.getElementById('ring');
+        document.addEventListener('mousemove', e => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            ring.style.left = e.clientX + 'px';
+            ring.style.top = e.clientY + 'px';
+        });
+
+        function showPopup() {
+            document.getElementById('contactPopup').style.display = 'flex';
+        }
+        function hidePopup() {
+            document.getElementById('contactPopup').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
